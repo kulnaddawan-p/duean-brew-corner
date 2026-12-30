@@ -1,43 +1,22 @@
-import Button from "@/components/Button";
-import ProductCard from "@/components/ProductCard";
-import { products } from "@/lib/products";
-
+import Link from "next/link";
 
 export default function Home() {
-  return (
-    <div className="min-h-screen bg-brand-50 text-stone-800">
-      <header className="mx-auto max-w-5xl px-4 py-16 text-center">
-        <h1 className="text-4xl font-bold">
-          Brew Corner
-        </h1>
+    return (
+        <main className="mx-auto max-w-5xl px-4 py-16 text-center sm:py-24">
+            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
+                กาแฟหอม ๆ เริ่มต้นวันดี ๆ
+            </h1>
 
-        <div className="mt-6">
-          <Button>ดูเมนู</Button>
-        </div>
-      </header>
+            <p className="mx-auto mt-4 max-w-xl text-lg text-stone-600">
+                Brew Corner ร้านกาแฟสมมติสำหรับฝึกทำเว็บ
+            </p>
 
-      <main
-        id="menu"
-        className="mx-auto max-w-5xl px-4 pb-16"
-      >
-        <h2 className="mb-6 text-2xl font-bold">
-          เมนูแนะนำ
-        </h2>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((product) => (
-            <ProductCard
-              key={product.id}
-              name={product.name}
-              description={product.description}
-              price={product.price}
-              inStock={product.inStock}
-              category={product.category}
-              emoji={product.emoji}
-            />
-          ))}
-        </div>
-      </main>
-    </div>
-  );
+            <Link
+                href="/menu"
+                className="mt-8 inline-block rounded-full bg-brand-600 px-6 py-3 font-medium text-white transition-colors hover:bg-brand-700"
+            >
+                ดูเมนูทั้งหมด
+            </Link>
+        </main>
+    );
 }

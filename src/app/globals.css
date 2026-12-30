@@ -32,3 +32,9 @@ body {
 --color-brand-700: #6f4222;
 --color-brand-900: #3b2414;
 }
+
+html,
+body {
+    background-color: #ffffff !important;
+    color: #292524;
+}
